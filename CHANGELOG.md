@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 2026-12-05
+- Moved the plugin to `plugins/diagram-architect/` so it holds only Markdown, JSON and images, as the Anthropic directory requires.
+- Templates are now Markdown files.
+- The skill no longer runs scripts.
+- Moved the renderer to `tools/renderer/` (optional, outside the plugin).
+- Removed the PlantUML code sample from export-formats.md and replaced it with a prose mapping.
+
 ## 1.0.0 — 2026-12-05
 - diagram-architect skill:
   - SKILL.md plus five reference guides

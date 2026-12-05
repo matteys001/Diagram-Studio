@@ -44,7 +44,7 @@ Or inside a Claude Code session:
 
 ### As a skill on claude.ai
 
-Download `skills/diagram-architect` as a zip and upload it under **Settings → Capabilities → Skills**. Your organization must allow custom skills.
+Download `plugins/diagram-architect/skills/diagram-architect` as a zip and upload it under **Settings → Capabilities → Skills**. Your organization must allow custom skills.
 
 ## Use it
 
@@ -58,17 +58,9 @@ Ask Claude for a diagram in plain language. For example:
 
 Claude picks the diagram type and level, then writes the diagram code. It validates the code and renders the files you need.
 
-### Command-line renderer
+### Command-line renderer (optional, outside the plugin)
 
-The skill includes a renderer that needs only Node.js 18 or later:
-
-```bash
-cd skills/diagram-architect/scripts
-npm install                      # optional: adds 1,700+ icons (lucide)
-node render.js --list            # list bundled templates
-node render.js ../assets/templates/c4-container.dsl --out my-diagram --formats svg,png,drawio,mermaid
-node render.js my-diagram.dsl --check   # validation only; exit code 2 on errors
-```
+`tools/renderer/` renders diagram code to SVG, PNG, draw.io and Mermaid files, and validates it. It needs Node.js 18 or later; see [tools/renderer/README.md](tools/renderer/README.md). The plugin itself contains no code.
 
 ## Diagram Studio (web app)
 
@@ -101,23 +93,25 @@ API > Orders DB: Reads/writes [SQL]
 API --> Customer: Order confirmed email
 ```
 
-Full reference: [`skills/diagram-architect/references/dsl-reference.md`](skills/diagram-architect/references/dsl-reference.md).
+Full reference: [`dsl-reference.md`](plugins/diagram-architect/skills/diagram-architect/references/dsl-reference.md).
 
 ## Repository layout
 
 ```
-.claude-plugin/
-  plugin.json            plugin manifest
-  marketplace.json       lets people install straight from this repo
-  icon.png
-skills/diagram-architect/
-  SKILL.md               the skill Claude loads
-  references/            diagram types, notation standards, layout rules, export formats
-  scripts/               render.js + engine.js (CLI renderer)
-  assets/templates/      23 .dsl templates
-studio/                  Diagram Studio web app
-docs/                    screenshots
+.claude-plugin/marketplace.json     lets people install from this repo
+plugins/diagram-architect/          THE PLUGIN (submit this folder to Anthropic)
+  .claude-plugin/plugin.json, icon.png
+  README.md, LICENSE
+  skills/diagram-architect/
+    SKILL.md                        the skill Claude loads
+    references/                     diagram types, notation, layout, exports
+    assets/templates/               23 templates (Markdown)
+studio/                             Diagram Studio web app (HTML/JS)
+tools/renderer/                     optional command-line renderer (Node.js)
+docs/                               screenshots
 ```
+
+The plugin folder holds only Markdown, JSON and images, as the Anthropic directory requires. The web app and the renderer live outside it.
 
 ## Governance
 
