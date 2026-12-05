@@ -1,0 +1,1 @@
+[Documentation](https://github.com/matteys001/Diagram-Studio/blob/main/DOCUMENTATION.md) · [Support](https://github.com/matteys001/Diagram-Studio/blob/main/SUPPORT.md) · [Privacy Policy](https://github.com/matteys001/Diagram-Studio/blob/main/PRIVACY.md) · [Terms of Service](https://github.com/matteys001/Diagram-Studio/blob/main/TERMS.md) · MIT © Sumit Mattey

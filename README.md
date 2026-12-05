@@ -119,6 +119,7 @@ The skill produces diagrams. It reads only what you give it or what you already 
 
 ## Documentation, support and policies
 
+- [Wiki](https://github.com/matteys001/Diagram-Studio/wiki): full user guide (source in [`wiki/`](wiki/Home.md))
 - [Documentation](DOCUMENTATION.md)
 - [Support](SUPPORT.md): sumit@matteys.com · sumitmattey2026@gmail.com
 - [Privacy Policy](PRIVACY.md)
