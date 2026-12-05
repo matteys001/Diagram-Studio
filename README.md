@@ -117,6 +117,13 @@ The plugin folder holds only Markdown, JSON and images, as the Anthropic directo
 
 The skill produces diagrams. It reads only what you give it or what you already have access to, and it never changes systems. Treat diagrams used for decisions, compliance evidence or threat models as drafts until an accountable architect approves them.
 
+## Documentation, support and policies
+
+- [Documentation](DOCUMENTATION.md)
+- [Support](SUPPORT.md): sumit@matteys.com · sumitmattey2026@gmail.com
+- [Privacy Policy](PRIVACY.md)
+- [Terms of Service](TERMS.md)
+
 ## Credits and licence
 
 MIT © Sumit Mattey. Icons by [Lucide](https://lucide.dev) (ISC licence); see [NOTICE](NOTICE). The diagram levels follow the Salesforce Diagrams framework and the C4 model. This project is not affiliated with Salesforce, Lucid, Microsoft, Miro or draw.io.

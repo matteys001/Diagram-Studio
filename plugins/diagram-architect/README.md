@@ -39,6 +39,13 @@ Claude returns the diagram code and, when asked, a Mermaid version. To edit the 
 
 None. The plugin contains only instructions and reference material; it runs no code on your machine.
 
+## Documentation, support and policies
+
+- Documentation: https://github.com/matteys001/Diagram-Studio/blob/main/DOCUMENTATION.md
+- Support: https://github.com/matteys001/Diagram-Studio/blob/main/SUPPORT.md (sumit@matteys.com, sumitmattey2026@gmail.com)
+- Privacy Policy: https://github.com/matteys001/Diagram-Studio/blob/main/PRIVACY.md
+- Terms of Service: https://github.com/matteys001/Diagram-Studio/blob/main/TERMS.md
+
 ## Licence
 
 MIT © Sumit Mattey

@@ -8,7 +8,17 @@
     {
       "name": "diagram-architect",
       "source": "./plugins/diagram-architect",
-      "description": "Design, render and review architecture and process diagrams as code — C4, Salesforce L1–L4, BPMN, ERD, sequence, cloud and more."
+      "description": "Design, render and review architecture and process diagrams as code — C4, Salesforce L1–L4, BPMN, ERD, sequence, cloud and more.",
+      "category": "design",
+      "tags": [
+        "diagrams",
+        "architecture",
+        "salesforce",
+        "c4",
+        "bpmn",
+        "erd",
+        "enterprise-architecture"
+      ]
     }
   ]
 }

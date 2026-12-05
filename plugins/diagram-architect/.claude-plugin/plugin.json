@@ -1,13 +1,14 @@
 {
   "name": "diagram-architect",
   "displayName": "Diagram Architect",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Design, render and review any technical or business diagram — C4, Salesforce L1–L4, enterprise, integration, cloud, network, DFD, ERD, sequence, swimlane, BPMN, VSM, SIPOC — as diagram-as-code that exports to SVG, PNG, draw.io (Lucid/Visio) and Mermaid.",
   "author": {
     "name": "Sumit Mattey",
+    "email": "sumit@matteys.com",
     "url": "https://github.com/matteys001"
   },
-  "homepage": "https://github.com/matteys001/Diagram-Studio",
+  "homepage": "https://github.com/matteys001/Diagram-Studio/blob/main/DOCUMENTATION.md",
   "repository": "https://github.com/matteys001/Diagram-Studio",
   "license": "MIT",
   "keywords": [
@@ -21,5 +22,10 @@
     "drawio",
     "mermaid",
     "enterprise-architecture"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/matteys001/Diagram-Studio/blob/main/DOCUMENTATION.md",
+  "supportUrl": "https://github.com/matteys001/Diagram-Studio/blob/main/SUPPORT.md",
+  "privacyPolicyUrl": "https://github.com/matteys001/Diagram-Studio/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/matteys001/Diagram-Studio/blob/main/TERMS.md"
 }

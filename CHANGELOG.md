@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-05
+- Added Documentation, Support, Privacy Policy and Terms of Service documents.
+- Added directory listing fields (documentationUrl, supportUrl, privacyPolicyUrl, termsOfServiceUrl, icon) to plugin.json; category and tags to the marketplace entry.
+
 ## 1.0.1 — 2026-12-05
 - Moved the plugin to `plugins/diagram-architect/` so it holds only Markdown, JSON and images, as the Anthropic directory requires.
 - Templates are now Markdown files.
