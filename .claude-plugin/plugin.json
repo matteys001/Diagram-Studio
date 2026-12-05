@@ -1,0 +1,14 @@
+{
+  "name": "diagram-architect",
+  "displayName": "Diagram Architect",
+  "version": "1.0.0",
+  "description": "Design, render and review any technical or business diagram — C4, Salesforce L1–L4, enterprise, integration, cloud, network, DFD, ERD, sequence, swimlane, BPMN, VSM, SIPOC — as diagram-as-code that exports to SVG, PNG, draw.io (Lucid/Visio) and Mermaid.",
+  "author": {
+    "name": "Sumit Mattey",
+    "url": "https://github.com/matteys001"
+  },
+  "homepage": "https://github.com/matteys001/Diagram-Studio",
+  "repository": "https://github.com/matteys001/Diagram-Studio",
+  "license": "MIT",
+  "keywords": ["diagram", "architecture", "c4", "salesforce", "bpmn", "erd", "sequence-diagram", "drawio", "mermaid", "enterprise-architecture"]
+}

@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0 — 2026-12-05
+- diagram-architect skill:
+  - SKILL.md plus five reference guides
+  - 23 templates covering 20 diagram types
+  - CLI renderer (SVG, PNG, draw.io, Mermaid, `--check` validation)
+- Diagram Studio web app:
+  - Canvas, Split and Code views; drag-to-connect ports, alignment guides, multi-select, copy/paste, group/ungroup, resize, minimap
+  - Autosave with My Diagrams, folders, stars and lifecycle status (Draft / In review / Approved / Archived)
+  - AI Create / Modify / Review / Explain with preview and diff, when opened as a Claude artifact
+  - Contextual help, guided tour, command palette
