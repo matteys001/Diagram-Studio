@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-12-05
+- **Invoking the skill opens Diagram Studio.** Claude publishes the bundled editor as an artifact with the diagram it designed already loaded. Saying "Open Diagram Studio" opens it empty.
+- Added `assets/diagram-studio.html`: one self-contained page with a 328-icon Lucide subset, not minified.
+- Added `tools/build-studio/build.js` to regenerate the bundled page.
+- Diagram Studio now accepts a diagram handed over by Claude through a seed block.
+- SKILL.md tells Claude never to read the large HTML file, so a run doesn't waste context.
+- Folded the separate template files into `references/diagram-types.md`. The plugin stays under 500 KiB.
+
 ## 1.0.2 — 2026-12-05
 - Added Documentation, Support, Privacy Policy and Terms of Service documents.
 - Added directory listing fields (documentationUrl, supportUrl, privacyPolicyUrl, termsOfServiceUrl, icon) to plugin.json; category and tags to the marketplace entry.

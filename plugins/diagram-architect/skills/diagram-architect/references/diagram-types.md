@@ -1,32 +1,32 @@
 # Diagram type catalogue
 
-One section per diagram type: when to use it, audience, Salesforce level, notation rules, and a working template (also in assets/templates/<id>.md).
+One section per diagram type: when to use it, audience, Salesforce level, notation rules, and a working template.
 
-| Type | Category | Level | Complexity | Template |
-|---|---|---|---|---|
-| System context (C4 L1) | Architecture | L1 | Low | assets/templates/system-context.md |
-| Block / functional diagram | Architecture | L1 | Low | assets/templates/block-functional.md |
-| Salesforce solution landscape (L1) | Architecture | L1 | Medium | assets/templates/salesforce-l1.md |
-| Enterprise architecture (layered) | Architecture | L1 | Complex | assets/templates/enterprise.md |
-| Container diagram (C4 L2) | Software | L2 | Medium | assets/templates/c4-container.md |
-| Component diagram (C4 L3) | Software | L3 | Medium | assets/templates/c4-component.md |
-| Application / software architecture | Software | L2 | Medium | assets/templates/application.md |
-| Integration / microservices | Software | L2 | Complex | assets/templates/integration.md |
-| Deployment / cloud infrastructure | Infrastructure | L3 | Complex | assets/templates/deployment.md |
-| Network topology | Infrastructure | L3 | Medium | assets/templates/network.md |
-| Data flow diagram (DFD) | Data | L2 | Medium | assets/templates/dfd.md |
-| Entity relationship diagram | Data | L4 | Medium | assets/templates/erd.md |
-| Salesforce data model (L4) | Data | L4 | Medium | assets/templates/sf-data-model.md |
-| Sequence diagram | Software | L3 | Medium | assets/templates/sequence.md |
-| Swimlane (cross-functional) flow | Process | L3 | Medium | assets/templates/swimlane.md |
-| BPMN 2.0 process | Process | L3 | Complex | assets/templates/bpmn.md |
-| Flowchart / decision logic | Process | L3 | Low | assets/templates/flowchart.md |
-| Value stream map | Business | L2 | Complex | assets/templates/vsm.md |
-| SIPOC | Business | L1 | Low | assets/templates/sipoc.md |
-| Business capability map | Business | L1 | Medium | assets/templates/capability-map.md |
-| Event-driven microservices | Software | L2 | Complex | assets/templates/microservices-events.md |
-| State machine | Software | L4 | Low | assets/templates/state.md |
-| ITSM major incident flow | Process | L3 | Complex | assets/templates/itsm-major-incident.md |
+| Type | Category | Level | Complexity |
+|---|---|---|---|
+| System context (C4 L1) | Architecture | L1 | Low |
+| Block / functional diagram | Architecture | L1 | Low |
+| Salesforce solution landscape (L1) | Architecture | L1 | Medium |
+| Enterprise architecture (layered) | Architecture | L1 | Complex |
+| Container diagram (C4 L2) | Software | L2 | Medium |
+| Component diagram (C4 L3) | Software | L3 | Medium |
+| Application / software architecture | Software | L2 | Medium |
+| Integration / microservices | Software | L2 | Complex |
+| Deployment / cloud infrastructure | Infrastructure | L3 | Complex |
+| Network topology | Infrastructure | L3 | Medium |
+| Data flow diagram (DFD) | Data | L2 | Medium |
+| Entity relationship diagram | Data | L4 | Medium |
+| Salesforce data model (L4) | Data | L4 | Medium |
+| Sequence diagram | Software | L3 | Medium |
+| Swimlane (cross-functional) flow | Process | L3 | Medium |
+| BPMN 2.0 process | Process | L3 | Complex |
+| Flowchart / decision logic | Process | L3 | Low |
+| Value stream map | Business | L2 | Complex |
+| SIPOC | Business | L1 | Low |
+| Business capability map | Business | L1 | Medium |
+| Event-driven microservices | Software | L2 | Complex |
+| State machine | Software | L4 | Low |
+| ITSM major incident flow | Process | L3 | Complex |
 
 ## System context (C4 L1)
 

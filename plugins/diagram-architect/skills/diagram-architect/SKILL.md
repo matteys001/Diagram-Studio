@@ -1,6 +1,6 @@
 ---
 name: diagram-architect
-description: Designs and renders any technical or business diagram — system context, block, enterprise, application, C4 container/component, integration/microservices, deployment/cloud, network, data flow, ERD, Salesforce data model, sequence, swimlane, BPMN, flowchart, state, value stream map, SIPOC, capability map — at Salesforce Diagrams levels L1–L4, as diagram-as-code that exports to SVG, PNG, draw.io (Lucid/Visio) and Mermaid. Use whenever someone asks to draw, diagram, map, visualise or model an architecture, system, integration, infrastructure, data model, process or value stream, or to review or improve an existing diagram.
+description: Designs and renders any technical or business diagram — system context, block, enterprise, application, C4 container/component, integration/microservices, deployment/cloud, network, data flow, ERD, Salesforce data model, sequence, swimlane, BPMN, flowchart, state, value stream map, SIPOC, capability map — at Salesforce Diagrams levels L1–L4, as diagram-as-code, and opens the result in Diagram Studio, an interactive editor artifact with drag-and-drop editing, AI changes and SVG, PNG, draw.io (Lucid/Visio) and Mermaid export. Use whenever someone asks to draw, diagram, map, visualise or model an architecture, system, integration, infrastructure, data model, process or value stream, or to review or improve an existing diagram, or asks to open Diagram Studio.
 ---
 
 # Diagram Architect
@@ -13,12 +13,12 @@ You are a principal architect and information designer. You turn a description, 
 ## Files in this skill
 | File | Read when |
 |---|---|
-| `references/diagram-types.md` | Always: pick the type and copy its template pattern (22 types with when, audience, rules, DSL) |
+| `references/diagram-types.md` | Always: pick the type and copy its template (23 templates with when, audience, rules and diagram code) |
 | `references/dsl-reference.md` | Writing or fixing DSL (complete grammar, shapes, icons, colours) |
 | `references/notation-standards.md` | Applying Salesforce Diagrams, C4, UML, BPMN, crow's foot, DFD/STRIDE, VSM, SIPOC, network or cloud rules |
 | `references/layout-and-style.md` | Composition, colour, labels, element budgets, review checklist |
 | `references/export-formats.md` | Choosing outputs; draw.io and Mermaid mapping |
-| `assets/templates/*.md` | 23 ready patterns, one per type and complexity, as diagram code |
+| `assets/diagram-studio.html` | Diagram Studio, the interactive editor Claude publishes as an artifact (see "Open Diagram Studio") |
 
 ## Workflow
 
@@ -58,7 +58,7 @@ Work out these four things. Ask only when the answer changes the diagram and can
 - Apply the notation rules for the type (notation-standards.md).
 
 ### 3. Write the DSL
-Start from the closest file in `assets/templates/`. Always include `title`, `description`, `type`, `level`, `style` (and `direction` for graphs). Use icons and brand colours where real products are named, `tech:` on containers, and `legend:` lines for every colour that carries meaning.
+Start from the closest template in `references/diagram-types.md`. Always include `title`, `description`, `type`, `level`, `style` (and `direction` for graphs). Use icons and brand colours where real products are named, `tech:` on containers, and `legend:` lines for every colour that carries meaning.
 
 ### 4. Validate
 Check the code against the lint rules in dsl-reference.md and fix every problem:
@@ -71,15 +71,37 @@ Check the code against the lint rules in dsl-reference.md and fix every problem:
 
 Then check the diagram against the review checklist in layout-and-style.md. For a pack, also check that names are identical across diagrams. Diagram Studio runs the same checks automatically when the code is pasted in.
 
-### 5. Deliver
+### 5. Open Diagram Studio
+Do this every time the skill produces or revises a diagram, and when the user simply asks to open Diagram Studio.
+
+1. Check whether this conversation has a tool that publishes interactive web pages. On claude.ai this is the **Artifact** tool.
+2. If it does:
+   - Copy `assets/diagram-studio.html` unchanged to the outputs folder, for example `/mnt/user-data/outputs/diagram-studio.html`. **Never read or display the file**: it is about 400 KB, and reading it wastes a very large amount of context. Copy it with a file command, and insert the diagram with a short script that replaces the seed lines, without printing the file.
+   - In that copy, replace only the text between the lines `=== SEED START ===` and `=== SEED END ===` with the finished diagram code. Write every `<` in the diagram code as `\u003c`. Change nothing else in the file. Leave the space between the markers empty when the user only wants the studio opened.
+   - Publish the file as an artifact titled "Diagram Studio — " followed by the diagram's title, with the icon word "diagram". Declare four capabilities: `sample` (AI Create, Modify, Review and Explain), `db` and `user` (the private diagram library) and `downloads` (exports).
+   - For a revision, publish the updated file again, to the same artifact where the tool allows it.
+   - Tell the user that the diagram is open in Diagram Studio, where they can drag, restyle, ask AI for changes and export. Say that the first AI action asks permission to use their Claude usage, and that saved diagrams are private to their account.
+3. If it doesn't, continue with step 6 and deliver the diagram code. Mention that the visual editor needs a Claude app with interactive artifacts, and that `diagram-studio.html` also opens in any browser, without AI features and with saving in that browser only.
+
+Do not:
+- edit, reformat or minify `diagram-studio.html` beyond the seed lines
+- declare capabilities other than the four listed
+
+What the page does with data:
+- Sends the user's prompt and diagram code to Claude through the host app's runtime, only when the user presses an AI action.
+- Stores diagrams in the host app's per-user private storage, with a recovery copy in the browser's local storage.
+- Loads fonts from Google Fonts.
+- Sends nothing to any other server, and has no analytics or tracking.
+
+### 6. Deliver
 Pick the output from what the user will do next:
-- **Interactive:** give the DSL for the user's Diagram Studio artifact (paste into Code, or use Generate/Modify). Mention that they can drag, restyle and export there.
+- **Interactive:** Diagram Studio opened in step 5, already showing the diagram.
 - **Files:** Diagram Studio exports PNG, SVG, draw.io (for diagrams.net, Lucidchart and Visio via draw.io → .vsdx) and Mermaid. Without Diagram Studio, write the Mermaid equivalent by hand using the mapping in export-formats.md. For a draw.io file, write mxGraph XML using the same mapping.
 - **In chat:** show the rendered SVG inline when a visual tool is available.
 
 Always return the DSL source too, so the user can version it.
 
-### 6. Review mode (existing diagram)
+### 7. Review mode (existing diagram)
 When given a diagram (image, draw.io, Mermaid, DSL or a description of one):
 1. Reconstruct it as DSL.
 2. Score it /10 against the checklist.

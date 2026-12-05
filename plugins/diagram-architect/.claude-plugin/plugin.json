@@ -1,8 +1,8 @@
 {
   "name": "diagram-architect",
   "displayName": "Diagram Architect",
-  "version": "1.0.2",
-  "description": "Design, render and review any technical or business diagram — C4, Salesforce L1–L4, enterprise, integration, cloud, network, DFD, ERD, sequence, swimlane, BPMN, VSM, SIPOC — as diagram-as-code that exports to SVG, PNG, draw.io (Lucid/Visio) and Mermaid.",
+  "version": "1.1.0",
+  "description": "Design, review and open any technical or business diagram — C4, Salesforce L1–L4, enterprise, integration, cloud, network, DFD, ERD, sequence, swimlane, BPMN, VSM, SIPOC. Opens Diagram Studio, an interactive editor with AI changes and export to SVG, PNG, draw.io (Lucid/Visio) and Mermaid.",
   "author": {
     "name": "Sumit Mattey",
     "email": "sumit@matteys.com",

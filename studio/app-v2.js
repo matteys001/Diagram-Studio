@@ -427,7 +427,7 @@ function listPop(items, cur, on) { const d = el('div', { className: 'hl2', style
 function shapePop(cur, on) { const s = el('select', { style: 'width:100%' }); SHAPES.forEach(v => s.append(el('option', { value: v, textContent: v, selected: v === (cur || 'card') }))); s.onchange = () => { closeMenus(); on(s.value); }; setTimeout(() => s.focus(), 20); return el('label', { className: 'fld' }, [el('span', { textContent: 'Shape / notation' }), s]); }
 const ICON_NAMES = Object.keys(IC).map(k => k.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase());
 const COMMON_ICONS = ['server', 'database', 'cloud', 'user', 'users', 'shield-check', 'lock', 'key', 'webhook', 'door-open', 'zap', 'waypoints', 'inbox', 'container', 'box', 'globe', 'app-window', 'smartphone', 'monitor', 'cable', 'bot', 'sparkles', 'brain', 'chart-line', 'file-text', 'mail', 'bell', 'credit-card', 'building-2', 'landmark', 'handshake', 'life-buoy', 'workflow', 'git-branch', 'activity', 'search', 'archive', 'warehouse', 'network', 'router', 'wifi', 'factory', 'truck', 'package', 'ticket', 'siren', 'calendar', 'clock'];
-function iconPicker(cur, on, focus) { const wrap = el('div', { className: 'fld' }); const q = el('input', { placeholder: 'Search 1,700+ icons', value: '' }); const g = el('div', { className: 'ico' });
+function iconPicker(cur, on, focus) { const wrap = el('div', { className: 'fld' }); const q = el('input', { placeholder: 'Search ' + Object.keys(IC).length.toLocaleString() + ' icons', value: '' }); const g = el('div', { className: 'ico' });
   const draw = () => { const s = q.value.trim().toLowerCase(); const list = (s ? ICON_NAMES.filter(n => n.includes(s)).concat(Object.keys(E.ICON_ALIAS).filter(a => a.includes(s))) : COMMON_ICONS).slice(0, 150);
     g.textContent = ''; const nb = el('button', { type: 'button', title: 'No icon', textContent: '∅' }); nb.onclick = () => { closeMenus(); on(''); }; g.append(nb);
     list.forEach(n => { const b = el('button', { type: 'button', title: n }); b.innerHTML = ico(n, 17); b.setAttribute('aria-pressed', String(cur === n)); b.onclick = () => { closeMenus(); on(n); }; g.append(b); }); };
@@ -928,7 +928,13 @@ document.addEventListener('keyup', e => { if (e.key === ' ') { spaceDown = false
 /* ---------- boot ---------- */
 setView(view); setAiMode('create'); syncTools(); renderShapes();
 const work = store.get('ds.work', null), legacy = store.get('ds.doc', null);
-if (work && work.S) { loadIntoEditor(Object.assign({}, work.doc, { dsl: work.S.dsl, ov: work.S.ov })); if (work.dirty) { dirty = true; ver = 1; setSave('unsaved'); toast('Recovered your latest changes', 'Save now', () => saveNow(true)); if (autosave) saveNow(); } }
+/* a diagram handed over by Claude (the diagram-architect skill writes it into #ds-seed before publishing) */
+const seedEl = document.getElementById('ds-seed'); const seed = seedEl ? seedEl.textContent.replace(/^[\s\S]*?=== SEED START ===/, '').replace(/=== SEED END ===[\s\S]*$/, '').replace(/\\u003c/gi, '<').trim() : '';
+const seedHash = seed ? String(seed.length) + ':' + [...seed].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7) : '';
+if (seed && store.get('ds.seed', '') !== seedHash) { store.set('ds.seed', seedHash); store.set('ds.toured', true);
+  if (work && work.S && work.dirty) { loadIntoEditor(Object.assign({}, work.doc, { dsl: work.S.dsl, ov: work.S.ov })); dirty = true; ver = 1; saveNow(); }
+  newDoc(seed.endsWith('\n') ? seed : seed + '\n').then(() => { toast('Opened the diagram Claude designed — edit, ask AI for changes, or export'); setTimeout(fit, 60); }); }
+else if (work && work.S) { loadIntoEditor(Object.assign({}, work.doc, { dsl: work.S.dsl, ov: work.S.ov })); if (work.dirty) { dirty = true; ver = 1; setSave('unsaved'); toast('Recovered your latest changes', 'Save now', () => saveNow(true)); if (autosave) saveNow(); } }
 else if (legacy && legacy.dsl) { loadIntoEditor({ dsl: legacy.dsl, ov: legacy.ov || {} }); dirty = true; ver = 1; saveNow(); store.del('ds.doc'); }
 else { loadIntoEditor({ dsl: (T.find(t => t.id === 'salesforce-l1') || T[0]).dsl }); setSave('none'); setTimeout(() => { openStart(); }, 300); }
 if (document.fonts) document.fonts.ready.then(() => { mc.clear(); relayout(); fit(); });

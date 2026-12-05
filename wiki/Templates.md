@@ -30,4 +30,4 @@ Choosing a template opens it as a **new diagram**, so your current work is never
 | State machine | Software | L4 | Low |
 | ITSM major incident flow | Process | L3 | Complex |
 
-The template code is in [`plugins/diagram-architect/skills/diagram-architect/assets/templates`](https://github.com/matteys001/Diagram-Studio/tree/main/plugins/diagram-architect/skills/diagram-architect/assets/templates).
+The template code is in [`diagram-types.md`](https://github.com/matteys001/Diagram-Studio/blob/main/plugins/diagram-architect/skills/diagram-architect/references/diagram-types.md).

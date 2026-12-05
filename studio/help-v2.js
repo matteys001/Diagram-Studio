@@ -22,7 +22,7 @@ const A = [
     '- **Rename**: double-click the box or press F2 / Enter. Renaming updates every connector that uses it.',
     '- **Move**: drag. Pink alignment guides appear when edges or centres line up; snapping to the 10 px grid is on when the grid button is active.',
     '- **Resize**: drag the square handle at the bottom-right of a selected box. Sizes are stored as w: and h: in the code.',
-    '- **Style**: use the floating toolbar above the selection or the Inspector — colour, shape, icon (1,700+), technology / description line.',
+    '- **Style**: use the floating toolbar above the selection or the Inspector — colour, shape, icon, technology / description line.',
     '- **Copy, paste, duplicate**: Ctrl/⌘+C, V, D. Pasted boxes keep their connectors to each other.',
     '- **Delete**: Delete or Backspace. Connectors attached to the box are removed with it; Undo brings everything back.',
     '## Properties explained', '- **Label** — display text (the box keeps its name in the code).', '- **Technology / description** — the grey second line: product, version or purpose.',

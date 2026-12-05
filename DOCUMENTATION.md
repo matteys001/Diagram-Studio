@@ -43,7 +43,7 @@ Examples:
 - "BPMN for purchase-to-pay with CFO approval above 10k."
 - "Review this architecture diagram and fix it."
 
-Claude chooses the diagram type and level, applies the notation rules, writes the diagram code and checks it. Paste the code into Diagram Studio to edit it visually and export it. You can also ask Claude for a Mermaid version.
+Claude chooses the diagram type and level, applies the notation rules, writes the diagram code and checks it. It then **opens Diagram Studio as an artifact with the diagram loaded**, in Claude apps that support interactive artifacts such as claude.ai. Ask "Open Diagram Studio" to open it empty. Where artifacts aren't available, Claude gives you the code to paste into Diagram Studio, and a Mermaid version on request.
 
 ## 3. Choose the right diagram type
 

@@ -33,11 +33,11 @@ Ask Claude, for example:
 - "Sequence diagram for OAuth 2.0 PKCE login."
 - "Review this architecture diagram and fix it."
 
-Claude returns the diagram code and, when asked, a Mermaid version. To edit the diagram visually and export it to PNG, SVG, draw.io (Lucidchart, Visio) or Mermaid, paste the code into Diagram Studio. Diagram Studio is a free web app in this project's repository: https://github.com/matteys001/Diagram-Studio
+Claude then opens **Diagram Studio**, an interactive editor, as an artifact with your diagram already loaded. This works in Claude apps that support interactive artifacts, such as claude.ai. In Diagram Studio you can drag and restyle, ask AI for changes, review the diagram and export to PNG, SVG, draw.io (Lucidchart, Visio) or Mermaid. Elsewhere, Claude returns the diagram code.
 
 ## Setup
 
-None. The plugin contains only instructions and reference material; it runs no code on your machine.
+None. The plugin contains instructions, reference material and one self-contained web page (`assets/diagram-studio.html`), which Claude publishes as an artifact. Nothing runs on your machine. The page's first AI action asks permission to use your Claude usage, and your saved diagrams are private to your account.
 
 ## Documentation, support and policies
 

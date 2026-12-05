@@ -3,7 +3,8 @@ Copyright (c) 2026 Sumit Mattey — MIT License (see LICENSE)
 
 This product bundles third-party software:
 
-Lucide icons (studio/vendor/lucide.min.js) — v0.460.0
+Lucide icons — v0.460.0 (studio/vendor/lucide.min.js, and a 328-icon subset inside
+plugins/diagram-architect/skills/diagram-architect/assets/diagram-studio.html)
 ISC License. Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
 All other copyright (c) for Lucide are held by Lucide Contributors 2022.
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby

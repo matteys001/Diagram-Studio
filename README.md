@@ -56,7 +56,7 @@ Ask Claude for a diagram in plain language. For example:
 - "BPMN for purchase-to-pay with CFO approval above 10k."
 - "Review this architecture diagram and fix it."
 
-Claude picks the diagram type and level, then writes the diagram code. It validates the code and renders the files you need.
+Claude picks the diagram type and level, writes and validates the diagram code, then **opens Diagram Studio as an artifact with the diagram loaded**, in Claude apps that support interactive artifacts. Say "Open Diagram Studio" to open it empty.
 
 ### Command-line renderer (optional, outside the plugin)
 
@@ -104,14 +104,15 @@ plugins/diagram-architect/          THE PLUGIN (submit this folder to Anthropic)
   README.md, LICENSE
   skills/diagram-architect/
     SKILL.md                        the skill Claude loads
-    references/                     diagram types, notation, layout, exports
-    assets/templates/               23 templates (Markdown)
+    references/                     diagram types and 23 templates, notation, layout, exports
+    assets/diagram-studio.html      Diagram Studio, bundled for the skill to open
 studio/                             Diagram Studio web app (HTML/JS)
 tools/renderer/                     optional command-line renderer (Node.js)
+tools/build-studio/                 rebuilds the bundled diagram-studio.html from studio/
 docs/                               screenshots
 ```
 
-The plugin folder holds only Markdown, JSON and images, as the Anthropic directory requires. The web app and the renderer live outside it.
+The plugin folder holds Markdown, JSON, images and one self-contained HTML page (Diagram Studio), within the directory's 500 KiB limit. The web app's source files and the renderer live outside it.
 
 ## Governance
 

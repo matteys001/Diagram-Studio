@@ -16,7 +16,8 @@ On claude.ai, upload the folder `plugins/diagram-architect/skills/diagram-archit
 2. **Designs the model.** Claude lists the elements, boundaries and labelled relationships, within an element budget for the level.
 3. **Writes the diagram code**, starting from the closest template.
 4. **Validates it** against the lint rules and a review checklist.
-5. **Delivers the code.** You can paste it into Diagram Studio to edit and export it, or ask for a Mermaid version.
+5. **Opens Diagram Studio.** Claude publishes Diagram Studio as an artifact with the diagram loaded, where you can edit, ask AI for changes and export. Without artifacts, Claude delivers the code instead.
+   - Say "Open Diagram Studio" to open it empty.
 6. **Reviews diagrams on request.** It scores an existing diagram out of 10, lists fixes and gaps, and returns an improved version.
 
 ## Example requests
@@ -29,11 +30,11 @@ On claude.ai, upload the folder `plugins/diagram-architect/skills/diagram-archit
 
 ## Governance
 
-- The plugin contains only instructions and reference material. It runs no code and changes no systems.
+- The plugin contains instructions, reference material and the Diagram Studio page. It changes no systems.
 - Diagrams that support decisions, compliance evidence or threat models should stay `status: draft` until an accountable architect approves them.
 
 ## Files
 
 - [SKILL.md](https://github.com/matteys001/Diagram-Studio/blob/main/plugins/diagram-architect/skills/diagram-architect/SKILL.md)
 - [references](https://github.com/matteys001/Diagram-Studio/tree/main/plugins/diagram-architect/skills/diagram-architect/references)
-- [templates](https://github.com/matteys001/Diagram-Studio/tree/main/plugins/diagram-architect/skills/diagram-architect/assets/templates)
+- [Diagram Studio, bundled](https://github.com/matteys001/Diagram-Studio/blob/main/plugins/diagram-architect/skills/diagram-architect/assets/diagram-studio.html)
